@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
-import Todo from "./Todo";
+import Todo from "./components/Todo";
+import Hello from "./components/Hello";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -52,6 +53,7 @@ function App() {
       <ShowHideText />
       <NameInput />
       <Todo />
+      <Hello />
     </div>
   );
 }
@@ -61,21 +63,25 @@ function ToggleButton() {
   // Step 2: Function to toggle the button's active state
   const [isActive, setIsActive] = useState(false);
   const toggle = () => setIsActive(!isActive);
-  
-    return (
-      <>
-        <button
-          className="btn"
-          // Step 3: Add a click event handler to toggle the button's active state
-          // Step 4: Use the state variable to conditionally render the button's text and the div below it
-          onClick={toggle}
-        >
-          {/* {isActive ? 'ON' : 'OFF'} */ 'Practice'}
-        </button>
-        {/*<div>It may get difficult but with time you will always get better. This note is filled with gems - dig dont scratch the surface - find and own them, read it and contribute to it.</div>*/}
-        {isActive ? <p>Hello, Welcome to the Practice App!</p> : <p>Not Logged In</p>}
-      </>
-    )
+
+  return (
+    <>
+      <button
+        className="btn"
+        // Step 3: Add a click event handler to toggle the button's active state
+        // Step 4: Use the state variable to conditionally render the button's text and the div below it
+        onClick={toggle}
+      >
+        {isActive ? "ON" : "OFF"}
+      </button>
+      {/*<div>It may get difficult but with time you will always get better. This note is filled with gems - dig dont scratch the surface - find and own them, read it and contribute to it.</div>*/}
+      {isActive ? (
+        <p>Hello, Welcome to the Practice App!</p>
+      ) : (
+        <p>Not Logged In</p>
+      )}
+    </>
+  );
 }
 
 function ShowHideText() {
@@ -93,16 +99,16 @@ function ShowHideText() {
 }
 
 function NameInput() {
-  const [name, setName] = useState('');
-  const addName = (e) => setName(e.target.value); 
-  
+  const [name, setName] = useState("");
+  const addName = (e) => setName(e.target.value);
+
   return (
     <div>
       <h2>Your Name is {name}</h2>
-      <input type='text' value={name} onChange={addName} />
+      <input type="text" value={name} onChange={addName} /> <br />
+      <input type="file" />
     </div>
-  )
+  );
 }
-
 
 export default App;
